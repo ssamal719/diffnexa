@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { Container } from "@/components/site/Container";
 import { JsonLd } from "@/components/site/JsonLd";
-import { pageMetadata, websiteJsonLd } from "@/lib/seo";
+import { organizationJsonLd, pageMetadata, websiteJsonLd } from "@/lib/seo";
 import { GROUPS, toolsIn, type Tool } from "@/lib/tools";
 
 export const metadata: Metadata = pageMetadata("/");
@@ -18,6 +18,7 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={websiteJsonLd()} />
+      <JsonLd data={organizationJsonLd()} />
       <Hero />
       <ToolGrid />
       <HowItWorks />

@@ -121,6 +121,14 @@ export const PAGE_SEO: Record<PagePath, { title: string; description: string }> 
   },
 };
 
+/** The one share picture (app/opengraph-image.tsx), given to every page because each sets its own Open Graph details. */
+const SHARE_IMAGE = {
+  url: "/opengraph-image",
+  width: 1200,
+  height: 630,
+  alt: "DiffNexa — compare documents and web pages and see exactly what changed",
+};
+
 /** Complete metadata for one public page. Titles are absolute: each already names DiffNexa once. */
 export function pageMetadata(path: PagePath): Metadata {
   const { title, description } = PAGE_SEO[path];
@@ -135,8 +143,9 @@ export function pageMetadata(path: PagePath): Metadata {
       locale: "en",
       title,
       description,
+      images: [SHARE_IMAGE],
     },
-    twitter: { card: "summary", title, description },
+    twitter: { card: "summary_large_image", title, description, images: [SHARE_IMAGE.url] },
   };
 }
 
@@ -154,6 +163,22 @@ export function websiteJsonLd(): JsonLd {
     description: PAGE_SEO["/"].description,
     slogan: TAGLINE,
     hasPart: TOOLS.map((tool) => ({ "@type": "WebPage", name: tool.name, url: absoluteUrl(tool.href) })),
+  };
+}
+
+/**
+ * DiffNexa as an organisation, for the homepage: the name, address, icon and
+ * contact email it publishes. Google uses this to recognise the brand name in
+ * search and to show the site's icon next to its results.
+ */
+export function organizationJsonLd(): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: SITE_NAME,
+    url: absoluteUrl("/"),
+    logo: absoluteUrl("/icon.svg"),
+    email: CONTACT_EMAIL,
   };
 }
 

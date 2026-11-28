@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     description:
       "Compare documents and public web pages to see exactly what changed, with clear evidence you can verify.",
   },
-  twitter: { card: "summary" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

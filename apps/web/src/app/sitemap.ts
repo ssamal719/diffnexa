@@ -12,8 +12,15 @@ import { TOOLS } from "@/lib/tools";
  * API routes and the PDF worker are machinery, not pages, so they are left out
  * rather than listed and then disallowed.
  */
+/**
+ * When the public pages' content last changed. Set by hand when page wording
+ * changes, not at build time: a date that moves on every deploy tells search
+ * engines nothing, so they learn to ignore it.
+ */
+export const CONTENT_UPDATED = "2026-11-28";
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const updated = new Date();
+  const updated = new Date(CONTENT_UPDATED);
   return [
     { url: absoluteUrl("/"), lastModified: updated, changeFrequency: "monthly", priority: 1 },
     ...TOOLS.map((tool) => ({

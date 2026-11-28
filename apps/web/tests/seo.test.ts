@@ -27,7 +27,15 @@ import { metadata as privacyMetadata } from "@/app/privacy-policy/page";
 import { metadata as termsMetadata } from "@/app/terms-of-service/page";
 import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
-import { INFO_PAGES, PAGE_SEO, infoPageJsonLd, serializeJsonLd, toolJsonLd, websiteJsonLd } from "@/lib/seo";
+import {
+  INFO_PAGES,
+  PAGE_SEO,
+  infoPageJsonLd,
+  organizationJsonLd,
+  serializeJsonLd,
+  toolJsonLd,
+  websiteJsonLd,
+} from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import { toolByHref } from "@/lib/tools";
 
@@ -183,7 +191,7 @@ describe("page metadata", () => {
       expect(og(page.metadata).siteName, page.name).toBe("DiffNexa");
       expect(og(page.metadata).title, page.name).toBe(titleOf(page.metadata));
       expect(og(page.metadata).description, page.name).toBe(page.metadata.description);
-      expect(twitter(page.metadata).card, page.name).toBe("summary");
+      expect(twitter(page.metadata).card, page.name).toBe("summary_large_image");
       expect(twitter(page.metadata).title, page.name).toBe(titleOf(page.metadata));
       expect(twitter(page.metadata).description, page.name).toBe(page.metadata.description);
     }
@@ -326,6 +334,18 @@ describe("structured data", () => {
     for (const key of ["address", "telephone", "foundingDate", "legalName", "sameAs", "logo", "numberOfEmployees"]) {
       expect(keys, key).not.toContain(key);
     }
+  });
+
+  it("names the organisation with only what DiffNexa publishes: name, address, icon and email", () => {
+    const org = JSON.parse(serializeJsonLd(organizationJsonLd()));
+    expect(org).toEqual({
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      name: "DiffNexa",
+      url: "https://diffnexa.com/",
+      logo: "https://diffnexa.com/icon.svg",
+      email: "info@diffnexa.com",
+    });
   });
 
   it("describes each information page as the kind of page it is, with a breadcrumb", () => {

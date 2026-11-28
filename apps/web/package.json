@@ -6,7 +6,7 @@
     "sync:contracts": "node scripts/sync-contracts.mjs",
     "prepare:assets": "node scripts/sync-contracts.mjs && node scripts/copy-pdf-worker.mjs",
     "dev": "npm run prepare:assets && next dev",
-    "build": "npm run prepare:assets && next build",
+    "build": "npm run prepare:assets && next build --webpack",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",

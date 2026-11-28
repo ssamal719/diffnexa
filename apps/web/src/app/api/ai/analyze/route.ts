@@ -9,7 +9,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 /** A comparison result without Excel's cell grids is far smaller than this. */
-export const MAX_ANALYSIS_BYTES = 3 * 1024 * 1024;
+const MAX_ANALYSIS_BYTES = 3 * 1024 * 1024;
 
 /** Analyses in progress, by visitor and result, so a double click never pays twice. */
 const running = new Set<string>();
